@@ -180,6 +180,118 @@ h6 {
   font-weight: revert;
 }
 
+/* "#" permalink after headings (markdown-it-anchor): faint until hovered */
+.header-anchor {
+  margin-left: 0.25em;
+  color: #a855f7; /* purple-500 */
+  font-weight: 400;
+  text-decoration: none;
+  opacity: 0.25;
+  transition: opacity 0.15s;
+}
+
+:is(h1, h2, h3, h4, h5, h6):hover .header-anchor,
+.header-anchor:focus-visible {
+  opacity: 1;
+}
+
+/* Table of contents ([[toc]] in a post) */
+.table-of-contents {
+  margin: 1.5em 0;
+  padding: 1em 1.5em;
+  border-left: 4px solid #c084fc; /* purple-400 */
+  background: rgb(255 255 255 / 0.6);
+  border-radius: 0.3em;
+}
+
+.table-of-contents summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.table-of-contents summary::marker {
+  color: #a855f7; /* purple-500 */
+}
+
+.prose .table-of-contents ul {
+  margin: 0.25em 0;
+}
+
+.table-of-contents a {
+  text-decoration: none;
+}
+
+.table-of-contents a:hover {
+  text-decoration: underline;
+}
+
+/* Lists in blog posts (Tailwind's preflight removes bullets and numbers) */
+.prose :is(ul, ol) {
+  margin: 1em 0;
+  padding-left: 1.5em;
+}
+
+.prose ul {
+  list-style: disc;
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose :is(ul, ol) :is(ul, ol) {
+  margin: 0.25em 0;
+}
+
+.prose ul ul {
+  list-style: circle;
+}
+
+.prose li {
+  margin: 0.25em 0;
+}
+
+.prose li::marker {
+  color: #a855f7; /* purple-500 */
+}
+
+/* Inline `code` in blog posts (code blocks are styled by the Prism theme) */
+.prose :not(pre) > code {
+  padding: 0.1em 0.35em;
+  border-radius: 0.3em;
+  background: #f3e8ff; /* purple-100 */
+  color: #6b21a8; /* purple-800 */
+  font-family: "Fira Mono", Menlo, Monaco, Consolas, monospace;
+  font-size: 0.875em;
+  overflow-wrap: anywhere; /* long commands wrap instead of overflowing */
+}
+
+/* Tables in blog posts */
+.prose table {
+  display: block; /* lets wide tables scroll sideways on small screens */
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.5em 0;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+
+.prose :is(th, td) {
+  padding: 0.5em 0.9em;
+  border: 1px solid #e9d5ff; /* purple-200 */
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  background: #f3e8ff; /* purple-100 */
+  font-weight: 700;
+}
+
+.prose tbody tr:nth-child(even) {
+  background: rgb(255 255 255 / 0.6);
+}
+
 .container div :is(h1, h2, h3, h4, h5, h6) {
   padding-top: 1em;
 }

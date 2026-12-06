@@ -1,6 +1,7 @@
 import pluginRss from "@11ty/eleventy-plugin-rss";
 import markdownItFootnote from "markdown-it-footnote";
 import markdownItAnchor from "markdown-it-anchor";
+import markdownItTableOfContents from "markdown-it-table-of-contents";
 import htmlmin from "html-minifier-next";
 import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 import EleventyPluginOgImage from "eleventy-plugin-og-image";
@@ -58,9 +59,21 @@ export default function (eleventyConfig) {
   // Markdown extensions
   eleventyConfig.amendLibrary("md", (mdLib) => mdLib.use(markdownItFootnote));
   eleventyConfig.amendLibrary("md", (mdLib) => mdLib.use(namedCodeBlocks));
+  const slugify = (s) =>
+    encodeURIComponent(String(s).trim().toLowerCase().replace(/\s+/g, "-"));
   eleventyConfig.amendLibrary("md", (mdLib) =>
     mdLib.use(markdownItAnchor, {
+      slugify,
       permalink: markdownItAnchor.permalink.ariaHidden({ placement: "after" }),
+    }),
+  );
+  eleventyConfig.amendLibrary("md", (mdLib) =>
+    mdLib.use(markdownItTableOfContents, {
+      slugify,
+      includeLevel: [2, 3],
+      transformContainerOpen: () =>
+        '<details class="table-of-contents"><summary>Contents</summary>',
+      transformContainerClose: () => "</details>",
     }),
   );
 
@@ -69,6 +82,7 @@ export default function (eleventyConfig) {
     "src/css/output.css": "css/output.css",
     "src/css/input.css": "css/input.css",
     "src/images": "images",
+    "src/videos": "videos",
   });
   eleventyConfig.addPassthroughCopy("src/fonts/**/*");
   eleventyConfig.addPassthroughCopy("src/js");

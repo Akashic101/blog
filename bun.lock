@@ -25,6 +25,7 @@
         "markdown-it-anchor": "9.2.1",
         "markdown-it-footnote": "4.0.0",
         "markdown-it-named-code-blocks": "1.1.0",
+        "markdown-it-table-of-contents": "1.3.0",
         "postcss": "8.5.34",
         "prettier": "3.10.2",
         "sharp": "0.35.6",
@@ -614,6 +615,8 @@
     "markdown-it-footnote": ["markdown-it-footnote@4.0.0", "", {}, "sha512-WYJ7urf+khJYl3DqofQpYfEYkZKbmXmwxQV8c8mO/hGIhgZ1wOe7R4HLFNwqx7TjILbnC98fuyeSsin19JdFcQ=="],
 
     "markdown-it-named-code-blocks": ["markdown-it-named-code-blocks@1.1.0", "", { "dependencies": { "node-html-parser": "^7.0.2" } }, "sha512-5fi8Z8rgcEAEU7xFyhcZEwiG2/i05Ial/UJ5aOyMX8HWRtdRzjdiVxqubUZv0bRNfGahW88Ok3qDp5xocvVdkw=="],
+
+    "markdown-it-table-of-contents": ["markdown-it-table-of-contents@1.3.0", "", {}, "sha512-3A4i9B2PLptoWusqnxOu3fSNgvs8+kbDPLpMVX+k41ApqUeL3Yv4eh4QBMt0pyJZq1zqDb/yc6clTelOAndF3g=="],
 
     "mdn-data": ["mdn-data@2.27.1", "", {}, "sha512-9Yubnt3e8A0OKwxYSXyhLymGW4sCufcLG6VdiDdUGVkPhpqLxlvP5vl1983gQjJl3tqbrM731mjaZaP68AgosQ=="],
 
