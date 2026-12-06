@@ -4,6 +4,8 @@ An Eleventy blog with Tailwind CSS styling.
 
 ## Setup
 
+This repo uses bun only, at the version pinned in `packageManager` in `package.json` (always the latest release; Renovate bumps it). Installing with npm, yarn, pnpm or an older bun fails; run `bun upgrade` to update.
+
 To install dependencies:
 
 ```bash

@@ -5,32 +5,47 @@ import htmlmin from "html-minifier-next";
 import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 import EleventyPluginOgImage from "eleventy-plugin-og-image";
 import { readFileSync } from "fs";
-import { promises as fs } from "node:fs";
+import sharp from "sharp";
 import path from "node:path";
 import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 import namedCodeBlocks from "markdown-it-named-code-blocks";
 import markdownIt from "markdown-it";
 
 export default function (eleventyConfig) {
+  // `eleventy --serve` (local preview) skips slow work that only matters for the
+  // deployed site. `eleventy` (production build) is unchanged.
+  const isServe = process.env.ELEVENTY_RUN_MODE === "serve";
+
   // Plugins
   eleventyConfig.addPlugin(pluginRss);
   eleventyConfig.addPlugin(syntaxHighlight);
-  eleventyConfig.addPlugin(eleventyImageTransformPlugin);
+  // Serve: use the original images instead of re-encoding them.
+  eleventyConfig.addPlugin(
+    eleventyImageTransformPlugin,
+    isServe ? { formats: ["passthrough"] } : {},
+  );
 
-  eleventyConfig.addPlugin(EleventyPluginOgImage, {
-    satoriOptions: {
-      width: 1200,
-      height: 630,
-      fonts: [
-        {
-          name: "Lato",
-          data: readFileSync("src/fonts/Lato-Black.ttf"),
-          weight: 900,
-          style: "normal",
-        },
-      ],
-    },
-  });
+  if (isServe) {
+    // Social preview images take ~45s to render (each inlines a full cover
+    // image as base64) and aren't visible in a local preview.
+    eleventyConfig.addShortcode("ogImage", () => "");
+    eleventyConfig.ignores.add("src/og-image.og.njk");
+  } else {
+    eleventyConfig.addPlugin(EleventyPluginOgImage, {
+      satoriOptions: {
+        width: 1200,
+        height: 630,
+        fonts: [
+          {
+            name: "Lato",
+            data: readFileSync("src/fonts/Lato-Black.ttf"),
+            weight: 900,
+            style: "normal",
+          },
+        ],
+      },
+    });
+  }
 
   // Configure markdown-it with HTML enabled
   eleventyConfig.setLibrary(
@@ -91,12 +106,18 @@ export default function (eleventyConfig) {
     return Array.from(tagSet);
   });
 
+  // Used by og-image.og.njk. Shrinks the cover to the 1200x630 social-preview
+  // size first: the og-image plugin parses this string, and inlining the full
+  // PNG made each preview take ~2s to render.
   eleventyConfig.addNunjucksAsyncShortcode(
     "inlineImage",
     async function (imagePath) {
       const fullPath = path.join("src", imagePath);
-      const base64Image = await fs.readFile(fullPath, "base64");
-      return `data:image/png;base64,${base64Image}`;
+      const image = await sharp(fullPath)
+        .resize(1200, 630, { fit: "cover" })
+        .jpeg({ quality: 75, mozjpeg: true })
+        .toBuffer();
+      return `data:image/jpeg;base64,${image.toString("base64")}`;
     },
   );
 

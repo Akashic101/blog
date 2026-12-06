@@ -4,7 +4,7 @@
   "version": "3.0.0",
   "private": true,
   "dependencies": {
-    "@11ty/eleventy": "^3.1.2",
+    "@11ty/eleventy": "^3.1.8",
     "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2"
   },
   "devDependencies": {
@@ -26,11 +26,12 @@
     "markdown-it-named-code-blocks": "1.1.0",
     "postcss": "8.5.34",
     "prettier": "3.10.2",
+    "sharp": "0.35.6",
     "tailwindcss": "4.3.5",
     "turndown": "7.2.5"
   },
   "peerDependencies": {
-    "typescript": "^5"
+    "typescript": "^5.9.3"
   },
   "scripts": {
     "11ty:build": "eleventy",
@@ -39,11 +40,14 @@
     "css:watch": "tailwindcss -i ./src/css/input.css -o ./src/css/output.css --watch",
     "knip": "knip",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "preinstall": "node scripts/check-bun.mjs",
+    "postinstall": "node scripts/fix-turndown.mjs"
   },
   "knip": {
     "ignore": [
       "_site/**"
     ]
-  }
+  },
+  "packageManager": "bun@1.4.5"
 }

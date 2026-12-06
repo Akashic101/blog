@@ -2,4 +2,6 @@ node_modules
 .cache
 .cursor
 _site
-src/css/output.css
+src/css/output.csspackage-lock.json
+yarn.lock
+pnpm-lock.yaml
